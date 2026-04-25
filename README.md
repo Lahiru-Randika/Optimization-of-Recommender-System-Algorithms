@@ -2,134 +2,173 @@
 
 Optimized C implementation of a collaborative filtering movie recommender system with benchmark results showing improved recommendation time.
 
-## Project Overview
+## Project Context
 
-This project is based on the original C recommender system from:
+This repository contains my optimized implementation and benchmark code for **Assignment 2 - Recommender System Algorithms and Computational Optimizations** in the Scientific Computing module.
+
+The assignment was based on the preliminary recommender system available in the original GitHub repository:
 
 https://github.com/shubham-bhatnagar/Movie-Recommendation-System
 
-The objective of this work is to analyze the original recommender system, identify computational bottlenecks, and optimize the average time required to generate movie recommendations.
+The original project implements a movie recommendation system in C using collaborative filtering. My work focused on analyzing the original implementation, identifying computational bottlenecks, and reducing the average time required to generate recommendations.
 
-The recommender system uses collaborative filtering. It compares the rating vector of a target user with other users, finds similar users, and recommends movies based on the ratings of those similar users.
+## Files in This Repository
 
-## Assignment Context
+This repository contains only the files needed to show my benchmark and optimized implementation.
 
-This repository was prepared for **Scientific Computing - Assignment 2: Recommender System Algorithms and Computational Optimizations**.
-
-The assignment required:
-
-- Executing the original recommender system
-- Measuring recommendation time
-- Profiling the implementation
-- Identifying bottlenecks
-- Optimizing the recommendation process
-- Reporting the execution environment, profiling method, bottlenecks, optimization strategies, and time measurements
-
-## Files Included
-
-| File / Folder | Description |
+| File | Description |
 |---|---|
-| `Dataset/` | Dataset files used by the recommender system |
-| `baseline_benchmark.c` | Clean benchmark version of the original algorithm |
-| `optimized_recommender.c` | Optimized recommender implementation |
-| `Makefile` | Build commands for compiling the programs |
-| `Scientific_Computing_Recommender_Report.md` | Report content in Markdown format |
-| `README.md` | Project explanation and run instructions |
+| `baseline_benchmark.c` | Benchmarkable baseline version derived from the original GitHub code. It removes interactive menu/output overhead and measures recommendation computation time. |
+| `optimized_recommender.c` | Optimized recommender implementation. It reduces recommendation time using precomputation and more efficient similarity calculation. |
+| `README.md` | Project explanation and run instructions. |
+| `210527J_Assignment2_Optimization_Challenge...` | Final assignment report/document containing analysis, profiling, optimization strategy, and results. |
 
-## Dataset Files Required
+## Required Dataset
 
-The `Dataset` folder should contain the following files:
+The dataset is **not included** in this repository. To run the programs, download or copy the `Dataset` folder from the original GitHub repository:
+
+https://github.com/shubham-bhatnagar/Movie-Recommendation-System
+
+After downloading, place the `Dataset` folder in the same directory as the C files.
+
+The final folder structure should look like this:
 
 ```text
-ratings_learn.csv
-movies.csv
-movies_genres.csv
+Optimized-Movie-Recommender-System/
+│
+├── baseline_benchmark.c
+├── optimized_recommender.c
+├── README.md
+├── 210527J_Assignment2_Optimization_Challenge...
+│
+└── Dataset/
+    ├── ratings_learn.csv
+    ├── movies.csv
+    ├── movies_genres.csv
+    └── other dataset files if available
 ```
 
-## Build Instructions
+The two important files required for benchmarking are mainly:
 
-### Compile the baseline benchmark
+```text
+Dataset/ratings_learn.csv
+Dataset/movies.csv
+Dataset/movies_genres.csv
+```
 
-```bash
+## Tools and Environment
+
+The code was tested using:
+
+| Item | Details |
+|---|---|
+| Operating System | Windows |
+| Terminal | PowerShell |
+| Compiler | GCC through MSYS2 / MinGW |
+| Language | C |
+| Build flags | `-O2 -std=c11` |
+| Tested users | 10 |
+| Recommendations | Top 10 |
+
+## How to Compile and Run
+
+Open PowerShell in the repository folder.
+
+### 1. Compile the baseline benchmark
+
+```powershell
 gcc -O2 -std=c11 baseline_benchmark.c -lm -o baseline_benchmark.exe
 ```
 
-### Compile the optimized recommender
+### 2. Run the baseline benchmark
 
-```bash
-gcc -O2 -std=c11 optimized_recommender.c -lm -o optimized_recommender.exe
+```powershell
+.\baseline_benchmark.exe ".\Dataset" 10 10
 ```
 
-## Run Instructions
-
-### Run baseline benchmark
-
-```bash
-./baseline_benchmark.exe "./Dataset" 10 10
-```
-
-### Run optimized recommender
-
-```bash
-./optimized_recommender.exe "./Dataset" 10 10
-```
-
-The arguments are:
+Arguments:
 
 ```text
-<dataset_path> <number_of_users_to_test> <top_k_recommendations>
+.\baseline_benchmark.exe <dataset_folder> <number_of_users_to_test> <top_k>
 ```
 
 Example:
 
-```bash
-./optimized_recommender.exe "./Dataset" 10 10
+```powershell
+.\baseline_benchmark.exe ".\Dataset" 10 10
 ```
 
-This tests the first 10 users and generates top-10 recommendations.
+### 3. Compile the optimized recommender
 
-## Optimization Summary
+```powershell
+gcc -O2 -std=c11 optimized_recommender.c -lm -o optimized_recommender.exe
+```
 
-The original implementation repeatedly performed several expensive operations for every recommendation request. The optimized version reduces this repeated work.
+### 4. Run the optimized recommender
 
-Main optimizations:
+```powershell
+.\optimized_recommender.exe ".\Dataset" 10 10
+```
 
-1. Load the dataset once instead of loading files repeatedly.
-2. Precompute user average ratings.
-3. Precompute normalized rating vectors.
-4. Precompute user vector norms.
-5. Store the list of movies rated by each user.
-6. Compute similarity only over movies rated by the target user.
-7. Avoid repeated temporary memory allocation.
-8. Maintain only the top-k recommendations instead of sorting all candidate movies.
-9. Use safer k-means centroid initialization to avoid long or infinite loops.
+Arguments:
 
-## Timing Results
+```text
+.\optimized_recommender.exe <dataset_folder> <number_of_users_to_test> <top_k>
+```
 
-### Original interactive GitHub program
+Example:
 
-The original interactive program was executed 10 times manually using the same input sequence.
+```powershell
+.\optimized_recommender.exe ".\Dataset" 10 10
+```
 
-| Measurement | Time |
+## Baseline Benchmark Result
+
+The clean baseline benchmark was executed using:
+
+```powershell
+.\baseline_benchmark.exe ".\Dataset" 10 10
+```
+
+Result:
+
+| Measurement | Value |
 |---|---:|
-| Average time | 0.414700 s |
-| Minimum time | 0.351000 s |
-| Maximum time | 0.541000 s |
-
-This time includes menu handling, console output, user input flow, and recommendation computation.
-
-### Clean baseline benchmark
-
-| Measurement | Time |
-|---|---:|
+| Tested users | 10 |
+| Successful recommendations | 10 |
 | Average recommendation time | 0.078345 s |
 | Minimum recommendation time | 0.069221 s |
 | Maximum recommendation time | 0.083436 s |
 
-### Optimized recommender
+Stage breakdown:
 
-| Measurement | Time |
+| Stage | Average time per recommendation |
 |---|---:|
+| Find users | 0.005811 s |
+| Load matrices | 0.035602 s |
+| Normalize | 0.016680 s |
+| Similarity | 0.015584 s |
+| K-means | 0.000263 s |
+| Predict + sort | 0.000157 s |
+
+The main bottleneck was repeated matrix loading and normalization.
+
+## Optimized Result
+
+The optimized implementation was executed using:
+
+```powershell
+.\optimized_recommender.exe ".\Dataset" 10 10
+```
+
+Result:
+
+| Measurement | Value |
+|---|---:|
+| Users | 548 |
+| Movies | 9125 |
+| Tested users | 10 |
+| Successful recommendations | 10 |
 | One-time load/precompute time | 0.088074 s |
 | Average recommendation time | 0.001137 s |
 | Minimum recommendation time | 0.000530 s |
@@ -137,36 +176,66 @@ This time includes menu handling, console output, user input flow, and recommend
 
 ## Performance Improvement
 
+| Program | Average time | Minimum time | Maximum time |
+|---|---:|---:|---:|
+| Original interactive `recommender.c` | 0.414700 s | 0.351000 s | 0.541000 s |
+| `baseline_benchmark.c` | 0.078345 s | 0.069221 s | 0.083436 s |
+| `optimized_recommender.c` | 0.001137 s | 0.000530 s | 0.003897 s |
+
 The main comparison is between the clean baseline benchmark and the optimized implementation.
 
 ```text
-Speedup = 0.078345 / 0.001137 ≈ 68.91x
+Speedup = 0.078345 / 0.001137
+        ≈ 68.91x
 ```
 
 ```text
-Time reduction ≈ 98.55%
+Percentage reduction = ((0.078345 - 0.001137) / 0.078345) × 100
+                     ≈ 98.55%
 ```
 
-Therefore, the optimized implementation reduces the average recommendation time from **0.078345 s** to **0.001137 s**, giving an approximate **68.91x speedup**.
+## Optimization Strategies Used
+
+The optimized implementation improves the original recommender system using the following strategies:
+
+1. **Load data once**  
+   The dataset is loaded one time at program startup instead of being reloaded for every recommendation.
+
+2. **Precompute reusable values**  
+   User means, normalized ratings, vector norms, and rated movie lists are computed once and reused.
+
+3. **Sparse similarity computation**  
+   Similarity is computed only over movies rated by the target user instead of scanning all movies.
+
+4. **Reduce repeated memory allocation**  
+   Temporary allocations inside repeated loops are reduced.
+
+5. **Top-k recommendation maintenance**  
+   Only the best top-10 recommendations are maintained instead of sorting all candidate movies.
+
+6. **Safe k-means centroid selection**  
+   The k-means initialization was bounded to avoid long or infinite loops when similarity values repeat.
 
 ## Sample Optimized Output
 
-For user 1, the optimized recommender produced top movie recommendations such as:
+For user 1, the optimized implementation produced recommendations such as:
 
-- Star Wars: Episode V - The Empire Strikes Back (1980)
-- Star Trek IV: The Voyage Home (1986)
-- Men in Black (a.k.a. MIB) (1997)
-- Moonstruck (1987)
-- Independence Day (a.k.a. ID4) (1996)
+```text
+1. Star Wars: Episode V - The Empire Strikes Back (1980)
+2. Star Trek IV: The Voyage Home (1986)
+3. Men in Black (a.k.a. MIB) (1997)
+4. Moonstruck (1987)
+5. Independence Day (a.k.a. ID4) (1996)
+```
 
 ## Notes
 
-- The original interactive program was used to understand and verify the GitHub code behavior.
-- `baseline_benchmark.c` was used for fair timing because it removes interactive input and output overhead.
-- `optimized_recommender.c` preserves the main collaborative filtering idea while improving computational efficiency.
-- The optimized version still uses dense matrices, so further improvements could use sparse matrix storage, approximate nearest-neighbour search, caching, parallelization, or matrix factorization.
+- This repository does not include the original full GitHub project.
+- The dataset should be copied from the original repository before running.
+- The baseline benchmark is not the original interactive program. It is a clean timing version derived from the original logic so that computation time can be compared fairly.
+- The optimized implementation preserves the main collaborative filtering idea while reducing repeated work.
 
 ## Author
 
-Lahiru Randika  
-Registration Number: 210527J
+**Lahiru Randika**  
+Registration Number: **210527J**
